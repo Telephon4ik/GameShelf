@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">GameShelf</string>
+    <string name="game_image">Изображение игры</string>
+
+</resources>

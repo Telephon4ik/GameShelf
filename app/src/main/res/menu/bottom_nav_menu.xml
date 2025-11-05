@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_catalog"
+        android:icon="@drawable/icon_catalog"
+        android:title="Каталог" />
+    <item
+        android:id="@+id/nav_journal"
+        android:icon="@drawable/icon_magazine"
+        android:title="Журнал" />
+    <item
+        android:id="@+id/nav_collection"
+        android:icon="@drawable/icon_collection"
+        android:title="Коллекция" />
+</menu>
