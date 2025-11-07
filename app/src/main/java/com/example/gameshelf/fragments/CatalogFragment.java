@@ -11,17 +11,16 @@ import androidx.recyclerview.widget.RecyclerView;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
-import android.widget.EditText;
-import android.widget.Spinner;
-import android.text.TextWatcher;
 import android.text.Editable;
+import android.text.TextWatcher;
+import android.widget.AutoCompleteTextView;
 
 import com.example.gameshelf.R;
 import com.example.gameshelf.adapters.GamesAdapter;
 import com.example.gameshelf.database.DatabaseHelper;
 import com.example.gameshelf.models.Game;
+import com.google.android.material.textfield.TextInputEditText;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -31,8 +30,8 @@ public class CatalogFragment extends Fragment {
     private RecyclerView recyclerView;
     private GamesAdapter adapter;
     private DatabaseHelper dbHelper;
-    private EditText searchField;
-    private Spinner spinnerGenre, spinnerPlayers, spinnerDuration;
+    private TextInputEditText searchField;
+    private AutoCompleteTextView acGenre, acPlayers, acDuration;
 
     private String selectedGenre = "Любой";
     private String selectedPlayers = "Любое";
@@ -42,23 +41,22 @@ public class CatalogFragment extends Fragment {
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
                              @Nullable Bundle savedInstanceState) {
+
         View view = inflater.inflate(R.layout.fragment_catalog, container, false);
 
         searchField = view.findViewById(R.id.searchField);
-        spinnerGenre = view.findViewById(R.id.spinnerGenre);
-        spinnerPlayers = view.findViewById(R.id.spinnerPlayers);
-        spinnerDuration = view.findViewById(R.id.spinnerDuration);
+        acGenre = view.findViewById(R.id.spinnerGenre);
+        acPlayers = view.findViewById(R.id.spinnerPlayers);
+        acDuration = view.findViewById(R.id.spinnerDuration);
         recyclerView = view.findViewById(R.id.recyclerGames);
         recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
 
         dbHelper = new DatabaseHelper(getContext());
 
-        // Настройка спиннеров
-        setupSpinners();
+        setupAutoCompleteFields();
 
         // Первичная загрузка
-        List<Game> gameList = getFilteredGames("", selectedGenre, selectedPlayers, selectedDuration);
-        adapter = new GamesAdapter(gameList, game -> {
+        adapter = new GamesAdapter(getFilteredGames("", selectedGenre, selectedPlayers, selectedDuration), game -> {
             GameDetailFragment fragment = GameDetailFragment.newInstance(game, "catalog");
             getParentFragmentManager()
                     .beginTransaction()
@@ -78,48 +76,39 @@ public class CatalogFragment extends Fragment {
             @Override public void afterTextChanged(Editable s) {}
         });
 
-        // Слушатели фильтров
-        AdapterView.OnItemSelectedListener listener = new AdapterView.OnItemSelectedListener() {
-            @Override
-            public void onItemSelected(AdapterView<?> parent, View v, int pos, long id) {
-                updateList();
-            }
-            @Override public void onNothingSelected(AdapterView<?> parent) {}
-        };
-
-        spinnerGenre.setOnItemSelectedListener(listener);
-        spinnerPlayers.setOnItemSelectedListener(listener);
-        spinnerDuration.setOnItemSelectedListener(listener);
+        // Слушатели dropdown
+        acGenre.setOnItemClickListener((parent, v, position, id) -> updateList());
+        acPlayers.setOnItemClickListener((parent, v, position, id) -> updateList());
+        acDuration.setOnItemClickListener((parent, v, position, id) -> updateList());
 
         return view;
     }
 
-    private void setupSpinners() {
-        ArrayAdapter<String> genreAdapter = new ArrayAdapter<>(requireContext(),
-                android.R.layout.simple_spinner_item,
-                new String[]{"Любой", "Ассоциации", "Стратегия", "Карточная", "Приключения", "Пати-игра", "Кооперативная", "Экономика"});
-        genreAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-        spinnerGenre.setAdapter(genreAdapter);
+    private void setupAutoCompleteFields() {
+        acGenre.setAdapter(new ArrayAdapter<>(requireContext(),
+                R.layout.dropdown_menu_popup_item,
+                new String[]{"Любой", "Ассоциации", "Стратегия", "Карточная", "Приключения", "Пати-игра", "Кооперативная", "Экономика"}));
 
-        ArrayAdapter<String> playersAdapter = new ArrayAdapter<>(requireContext(),
-                android.R.layout.simple_spinner_item,
-                new String[]{"Любое", "2", "3", "4", "5+"});
-        playersAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-        spinnerPlayers.setAdapter(playersAdapter);
+        acPlayers.setAdapter(new ArrayAdapter<>(requireContext(),
+                R.layout.dropdown_menu_popup_item,
+                new String[]{"Любое", "2", "3", "4", "5+"}));
 
-        ArrayAdapter<String> durationAdapter = new ArrayAdapter<>(requireContext(),
-                android.R.layout.simple_spinner_item,
-                new String[]{"Любая", "до 30", "31-60", "60+"});
-        durationAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-        spinnerDuration.setAdapter(durationAdapter);
+        acDuration.setAdapter(new ArrayAdapter<>(requireContext(),
+                R.layout.dropdown_menu_popup_item,
+                new String[]{"Любая", "до 30", "31-60", "60+"}));
     }
 
     private void updateList() {
-        selectedGenre = spinnerGenre.getSelectedItem().toString();
-        selectedPlayers = spinnerPlayers.getSelectedItem().toString();
-        selectedDuration = spinnerDuration.getSelectedItem().toString();
+        selectedGenre = acGenre.getText() != null && !acGenre.getText().toString().isEmpty()
+                ? acGenre.getText().toString() : "Любой";
 
-        String query = searchField.getText().toString();
+        selectedPlayers = acPlayers.getText() != null && !acPlayers.getText().toString().isEmpty()
+                ? acPlayers.getText().toString() : "Любое";
+
+        selectedDuration = acDuration.getText() != null && !acDuration.getText().toString().isEmpty()
+                ? acDuration.getText().toString() : "Любая";
+
+        String query = searchField.getText() != null ? searchField.getText().toString() : "";
         adapter.updateList(getFilteredGames(query, selectedGenre, selectedPlayers, selectedDuration));
     }
 
@@ -134,33 +123,16 @@ public class CatalogFragment extends Fragment {
             sql.append(" AND title LIKE ?");
             args.add("%" + query + "%");
         }
-
-        if (!genre.equals("Любой")) {
-            sql.append(" AND genre = ?");
-            args.add(genre);
-        }
-
+        if (!genre.equals("Любой")) { sql.append(" AND genre=?"); args.add(genre); }
         if (!players.equals("Любое")) {
-            if (players.equals("5+")) {
-                sql.append(" AND players_max >= 5");
-            } else {
-                sql.append(" AND players_min <= ? AND players_max >= ?");
-                args.add(players);
-                args.add(players);
-            }
+            if (players.equals("5+")) sql.append(" AND players_max>=5");
+            else { sql.append(" AND players_min<=? AND players_max>=?"); args.add(players); args.add(players); }
         }
-
         if (!duration.equals("Любая")) {
             switch (duration) {
-                case "до 30":
-                    sql.append(" AND duration <= 30");
-                    break;
-                case "31-60":
-                    sql.append(" AND duration BETWEEN 31 AND 60");
-                    break;
-                case "60+":
-                    sql.append(" AND duration > 60");
-                    break;
+                case "до 30": sql.append(" AND duration<=30"); break;
+                case "31-60": sql.append(" AND duration BETWEEN 31 AND 60"); break;
+                case "60+": sql.append(" AND duration>60"); break;
             }
         }
 

@@ -2,6 +2,7 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:background="?attr/colorSurface"
     android:padding="16dp">
 
     <LinearLayout
@@ -17,6 +18,7 @@
             android:textSize="18sp"
             android:textStyle="bold"
             android:layout_gravity="center_horizontal"
+            android:textColor="?attr/colorOnSurface"
             android:paddingBottom="12dp" />
 
         <EditText
@@ -25,8 +27,9 @@
             android:layout_height="48dp"
             android:hint="Игроки"
             android:inputType="textPersonName"
-            android:padding="10dp"
             android:background="@drawable/edit_text_background"
+            android:textColor="?attr/colorOnSurface"
+            android:padding="10dp"
             android:layout_marginBottom="8dp" />
 
         <EditText
@@ -35,19 +38,20 @@
             android:layout_height="48dp"
             android:hint="Победитель"
             android:inputType="textPersonName"
-            android:padding="10dp"
             android:background="@drawable/edit_text_background"
+            android:textColor="?attr/colorOnSurface"
+            android:padding="10dp"
             android:layout_marginBottom="8dp" />
 
-        <!-- Новое поле для длительности -->
         <EditText
             android:id="@+id/editDuration"
             android:layout_width="match_parent"
             android:layout_height="48dp"
             android:hint="Длительность (минуты)"
             android:inputType="number"
-            android:padding="10dp"
             android:background="@drawable/edit_text_background"
+            android:textColor="?attr/colorOnSurface"
+            android:padding="10dp"
             android:layout_marginBottom="8dp" />
 
         <EditText
@@ -56,8 +60,9 @@
             android:layout_height="48dp"
             android:hint="Комментарий"
             android:inputType="textMultiLine"
-            android:padding="10dp"
             android:background="@drawable/edit_text_background"
+            android:textColor="?attr/colorOnSurface"
+            android:padding="10dp"
             android:lines="3"
             android:gravity="top"
             android:layout_marginBottom="16dp" />
@@ -72,15 +77,15 @@
                 android:id="@+id/btnCancelSession"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginEnd="8dp"
-                android:text="Отмена" />
+                android:text="Отмена"
+                android:layout_marginEnd="8dp" />
 
             <Button
                 android:id="@+id/btnAddSession"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Добавить" />
-
         </LinearLayout>
+
     </LinearLayout>
 </ScrollView>

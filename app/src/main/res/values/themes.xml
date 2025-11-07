@@ -1,9 +1,32 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
+
+    <!-- Основная тема -->
     <style name="Base.Theme.GameShelf" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+
+        <!-- Цвета -->
+        <item name="colorPrimary">@color/colorPrimary</item>
+        <item name="colorSecondary">@color/colorSecondary</item>
+        <item name="colorTertiary">@color/colorAccent</item>
+
+        <item name="android:colorBackground">@color/colorBackground</item>
+        <item name="colorSurface">@color/colorSurface</item>
+
+        <!-- Текст -->
+        <item name="android:textColor">@color/colorOnBackground</item>
+        <item name="fontFamily">sans-serif</item>
+
+        <!-- Виджеты -->
+        <item name="materialCardViewStyle">@style/CustomMaterialCardView</item>
+
+        <!-- Стиль для кнопок -->
+        <item name="materialButtonStyle">@style/ButtonStyle</item>
+
+        <!-- Стиль для TextInputLayout -->
+        <item name="textInputStyle">@style/Widget.Material3.TextInputLayout.OutlinedBox</item>
+
     </style>
 
+    <!-- Тема приложения, наследующая от базовой темы -->
     <style name="Theme.GameShelf" parent="Base.Theme.GameShelf" />
+
 </resources>

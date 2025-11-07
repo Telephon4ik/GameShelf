@@ -1,5 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+    <!-- Основная палитра -->
+    <color name="colorPrimary">#1A237E</color> <!-- Deep Navy -->
+    <color name="colorSecondary">#2E7D32</color> <!-- Forest Green -->
+    <color name="colorAccent">#E65100</color> <!-- Terracotta -->
+    <color name="colorBackground">#f2ddc6</color> <!-- Warm Beige -->
+    <color name="colorSurface">#FFFFFF</color>
+    <color name="colorOnPrimary">#FFFFFF</color>
+    <color name="colorOnSecondary">#FFFFFF</color>
+    <color name="colorOnBackground">#1B1B1B</color>
+    <color name="colorOnSurface">#1B1B1B</color>
+    <color name="colorСoral">#FF7F50</color>
+    <color name="button_text_color">#ffd1dc</color>
+    <color name="button_background_color">#6200EE</color> <!-- Фиолетовый цвет фона -->
 </resources>
+

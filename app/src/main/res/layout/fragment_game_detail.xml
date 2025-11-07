@@ -9,14 +9,16 @@
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
+        <!-- Изображение игры -->
         <ImageView
             android:id="@+id/detailImage"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
+            android:layout_height="200dp"
             android:contentDescription="Изображение игры"
             android:scaleType="centerCrop"
             android:src="@drawable/ic_game_placeholder" />
 
+        <!-- Название игры -->
         <TextView
             android:id="@+id/detailTitle"
             android:layout_width="match_parent"
@@ -25,36 +27,42 @@
             android:textSize="24sp"
             android:textStyle="bold" />
 
+        <!-- Жанр игры -->
         <TextView
             android:id="@+id/detailGenre"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:paddingTop="4dp" />
 
+        <!-- Игроки -->
         <TextView
             android:id="@+id/detailPlayers"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:paddingTop="4dp" />
 
+        <!-- Длительность игры -->
         <TextView
             android:id="@+id/detailDuration"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:paddingTop="4dp" />
 
+        <!-- Описание игры -->
         <TextView
             android:id="@+id/detailDescription"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:paddingTop="8dp" />
 
+        <!-- Правила игры -->
         <TextView
             android:id="@+id/detailRules"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:paddingTop="8dp" />
 
+        <!-- Кнопки для добавления в коллекцию / просмотра заметок / начала сессии -->
         <Button
             android:id="@+id/btnAddToCollection"
             android:layout_width="match_parent"

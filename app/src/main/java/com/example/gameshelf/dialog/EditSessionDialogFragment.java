@@ -4,6 +4,7 @@ import android.app.Dialog;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
@@ -86,7 +87,17 @@ public class EditSessionDialogFragment extends DialogFragment {
             Toast.makeText(getContext(), "Ошибка при сохранении", Toast.LENGTH_SHORT).show();
         }
     }
-
+    @Override
+    public void onStart() {
+        super.onStart();
+        Dialog dialog = getDialog();
+        if (dialog != null) {
+            dialog.getWindow().setLayout(
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT
+            );
+        }
+    }
     public void setOnSessionUpdatedListener(OnSessionUpdatedListener listener) {
         this.listener = listener;
     }

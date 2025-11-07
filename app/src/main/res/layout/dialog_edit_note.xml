@@ -1,22 +1,37 @@
-<?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:orientation="vertical"
-    android:padding="16dp"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content">
+    android:layout_height="match_parent"
+    android:background="?attr/colorSurface"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:id="@+id/textDialogTitle"
+        android:layout_width="380dp"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:paddingBottom="12dp"
+        android:text="Редактировать заметку"
+        android:textAlignment="center"
+        android:textColor="?attr/colorOnSurface"
+        android:textSize="18sp"
+        android:textStyle="bold" />
 
     <EditText
         android:id="@+id/editNoteText"
-        android:layout_width="350dp"
-        android:layout_height="48dp"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/edit_text_background"
         android:hint="Введите текст заметки"
+        android:inputType="textMultiLine"
         android:minLines="2"
-        android:inputType="textMultiLine"/>
+        android:padding="10dp"
+        android:textColor="?attr/colorOnSurface" />
 
     <Button
         android:id="@+id/btnSave"
-        android:layout_width="280dp"
+        android:layout_width="wrap_content"
         android:layout_height="48dp"
-        android:layout_gravity="center"
+        android:layout_gravity="center_horizontal"
         android:text="Сохранить" />
 </LinearLayout>

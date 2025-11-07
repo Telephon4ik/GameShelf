@@ -1,54 +1,92 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="vertical"
+    android:background="?attr/colorSurface"
     android:padding="16dp">
-
-    <EditText
-        android:id="@+id/editPlayers"
-        android:layout_width="match_parent"
-        android:layout_height="48dp"
-        android:hint="Игроки" />
-
-    <EditText
-        android:id="@+id/editWinner"
-        android:layout_width="match_parent"
-        android:layout_height="48dp"
-        android:hint="Победитель" />
-
-    <EditText
-        android:id="@+id/editComment"
-        android:layout_width="match_parent"
-        android:layout_height="48dp"
-        android:hint="Комментарий" />
-
-    <EditText
-        android:id="@+id/editDuration"
-        android:layout_width="match_parent"
-        android:layout_height="48dp"
-        android:hint="Длительность (минуты)"
-        android:inputType="number" />
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="end"
-        android:layout_marginTop="12dp">
+        android:orientation="vertical">
 
-        <Button
-            android:id="@+id/btnCancelSession"
-            android:layout_width="wrap_content"
+        <TextView
+            android:id="@+id/textDialogTitle"
+            android:layout_width="380dp"
             android:layout_height="wrap_content"
-            android:text="Отмена" />
+            android:layout_gravity="center_horizontal"
+            android:paddingBottom="12dp"
+            android:text="Редактировать сессию"
+            android:textAlignment="center"
+            android:textColor="?attr/colorOnSurface"
+            android:textSize="18sp"
+            android:textStyle="bold" />
 
-        <Button
-            android:id="@+id/btnSaveSession"
-            android:layout_width="wrap_content"
+        <EditText
+            android:id="@+id/editPlayers"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:hint="Игроки"
+            android:inputType="textPersonName"
+            android:background="@drawable/edit_text_background"
+            android:textColor="?attr/colorOnSurface"
+            android:padding="10dp"
+            android:layout_marginBottom="8dp" />
+
+        <EditText
+            android:id="@+id/editWinner"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:hint="Победитель"
+            android:inputType="textPersonName"
+            android:background="@drawable/edit_text_background"
+            android:textColor="?attr/colorOnSurface"
+            android:padding="10dp"
+            android:layout_marginBottom="8dp" />
+
+        <EditText
+            android:id="@+id/editDuration"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:hint="Длительность (минуты)"
+            android:inputType="number"
+            android:background="@drawable/edit_text_background"
+            android:textColor="?attr/colorOnSurface"
+            android:padding="10dp"
+            android:layout_marginBottom="8dp" />
+
+        <EditText
+            android:id="@+id/editComment"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:hint="Комментарий"
+            android:inputType="textMultiLine"
+            android:background="@drawable/edit_text_background"
+            android:textColor="?attr/colorOnSurface"
+            android:padding="10dp"
+            android:lines="3"
+            android:gravity="top"
+            android:layout_marginBottom="16dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Сохранить"
-            android:layout_marginStart="8dp" />
+            android:orientation="horizontal"
+            android:gravity="end">
+
+            <Button
+                android:id="@+id/btnCancelSession"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:layout_marginEnd="8dp"
+                android:text="Отмена" />
+
+            <Button
+                android:id="@+id/btnSaveSession"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:text="Сохранить" />
+        </LinearLayout>
+
     </LinearLayout>
-
-</LinearLayout>
+</ScrollView>

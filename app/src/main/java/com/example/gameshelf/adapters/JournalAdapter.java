@@ -63,6 +63,7 @@ public class JournalAdapter extends RecyclerView.Adapter<JournalAdapter.SessionV
         });
     }
 
+
     private void showEditDialog(Session session, int position) {
         Dialog dialog = new Dialog(context);
         dialog.setContentView(R.layout.dialog_edit_session);

@@ -1,7 +1,29 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
+
+    <!-- Основная тема -->
     <style name="Base.Theme.GameShelf" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your dark theme here. -->
-        <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
+
+        <!-- Цвета -->
+        <item name="colorPrimary">@color/colorAccent</item>
+        <item name="colorSecondary">@color/colorSecondary</item>
+        <item name="colorTertiary">@color/colorPrimary</item>
+
+        <item name="android:colorBackground">#121212</item>
+        <item name="colorSurface">#1E1E1E</item>
+
+        <!-- Текст -->
+        <item name="android:textColor">#FFFFFF</item>
+        <item name="fontFamily">sans-serif</item>
+
+        <!-- Виджеты -->
+        <item name="materialCardViewStyle">@style/CustomMaterialCardView</item>
+
+        <!-- Стиль для кнопок -->
+        <item name="materialButtonStyle">@style/ButtonStyle</item>
+
+        <!-- Стиль для TextInputLayout -->
+        <item name="textInputStyle">@style/Widget.Material3.TextInputLayout.OutlinedBox</item>
+
     </style>
+
 </resources>
