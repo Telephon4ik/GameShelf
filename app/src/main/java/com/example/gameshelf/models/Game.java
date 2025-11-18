@@ -1,23 +1,39 @@
 package com.example.gameshelf.models;
 
-import android.content.Context;
 import com.example.gameshelf.R;
-
 import java.io.Serializable;
 
+/**
+ * Модель игры.
+ * Хранит все основные данные: название, жанр, количество игроков,
+ * длительность, описание, правила и ресурс изображения.
+ */
 public class Game implements Serializable {
-    private int id;
-    private String title;
-    private String genre;
-    private int playersMin;
-    private int playersMax;
-    private int duration;
-    private String description;
-    private String rules;       // новые правила
-    private String imageName;   // имя файла из drawable без расширения
 
+    private int id;              // уникальный ID игры в БД
+    private String title;        // название игры
+    private String genre;        // жанр игры
+    private int playersMin;      // минимальное число игроков
+    private int playersMax;      // максимальное число игроков
+    private int duration;        // длительность игры в минутах
+    private String description;  // описание игры
+    private String rules;        // правила игры
+    private int imageResId;      // ID изображения (R.drawable.*)
+
+    /**
+     * Конструктор для создания объекта игры.
+     * @param id уникальный ID
+     * @param title название
+     * @param genre жанр
+     * @param playersMin мин. игроков
+     * @param playersMax макс. игроков
+     * @param duration длительность
+     * @param description описание
+     * @param rules правила
+     * @param imageResId ресурс изображения
+     */
     public Game(int id, String title, String genre, int playersMin, int playersMax,
-                int duration, String description, String rules, String imageName) {
+                int duration, String description, String rules, int imageResId) {
         this.id = id;
         this.title = title;
         this.genre = genre;
@@ -26,10 +42,10 @@ public class Game implements Serializable {
         this.duration = duration;
         this.description = description;
         this.rules = rules;
-        this.imageName = imageName;
+        this.imageResId = imageResId; // сразу R.drawable.*
     }
 
-    // --- Геттеры и сеттеры ---
+    // --- Геттеры ---
     public int getId() { return id; }
     public String getTitle() { return title; }
     public String getGenre() { return genre; }
@@ -38,8 +54,9 @@ public class Game implements Serializable {
     public int getDuration() { return duration; }
     public String getDescription() { return description; }
     public String getRules() { return rules; }
-    public String getImageName() { return imageName; }
+    public int getImageResId() { return imageResId; }
 
+    // --- Сеттеры ---
     public void setId(int id) { this.id = id; }
     public void setTitle(String title) { this.title = title; }
     public void setGenre(String genre) { this.genre = genre; }
@@ -48,11 +65,5 @@ public class Game implements Serializable {
     public void setDuration(int duration) { this.duration = duration; }
     public void setDescription(String description) { this.description = description; }
     public void setRules(String rules) { this.rules = rules; }
-    public void setImageName(String imageName) { this.imageName = imageName; }
-
-    // --- Метод для получения ID изображения ---
-    public int getImageResId(Context context) {
-        int resId = context.getResources().getIdentifier(imageName, "drawable", context.getPackageName());
-        return resId != 0 ? resId : R.drawable.ic_game_placeholder;
-    }
+    public void setImageResId(int imageResId) { this.imageResId = imageResId; }
 }

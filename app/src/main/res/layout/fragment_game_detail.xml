@@ -13,7 +13,7 @@
         <ImageView
             android:id="@+id/detailImage"
             android:layout_width="match_parent"
-            android:layout_height="200dp"
+            android:layout_height="369dp"
             android:contentDescription="Изображение игры"
             android:scaleType="centerCrop"
             android:src="@drawable/ic_game_placeholder" />
@@ -62,7 +62,7 @@
             android:layout_height="wrap_content"
             android:paddingTop="8dp" />
 
-        <!-- Кнопки для добавления в коллекцию / просмотра заметок / начала сессии -->
+        <!-- Кнопка добавления в коллекцию (отображается только если игра не в коллекции) -->
         <Button
             android:id="@+id/btnAddToCollection"
             android:layout_width="match_parent"
@@ -70,16 +70,18 @@
             android:layout_marginTop="16dp"
             android:text="Добавить в коллекцию" />
 
+        <!-- Кнопка просмотра заметок (только для игр из коллекции) -->
         <Button
             android:id="@+id/btnViewNotes"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Просмотр заметок" />
 
+        <!-- Кнопка добавления партии/сессии (только для игр из коллекции) -->
         <Button
             android:id="@+id/btnAddSession"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Начать партию" />
+            android:text="Добавить партию" />
     </LinearLayout>
 </ScrollView>

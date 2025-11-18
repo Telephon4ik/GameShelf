@@ -1,48 +1,66 @@
 package com.example.gameshelf;
 
-import android.os.Bundle;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
+import android.os.Bundle;
 import com.example.gameshelf.fragments.CatalogFragment;
 import com.example.gameshelf.fragments.CollectionFragment;
 import com.example.gameshelf.fragments.JournalFragment;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
-import java.util.HashMap;
-import java.util.Map;
-
+/**
+ * Главная активность приложения.
+ * Отвечает за отображение нижнего меню и переключение
+ * между тремя основными экранами (фрагментами).
+ */
 public class MainActivity extends AppCompatActivity {
 
-    private Map<Integer, Fragment> fragmentMap;
+    /** Нижняя панель навигации, позволяющая выбирать разделы приложения. */
+    private BottomNavigationView bottomNavigationView;
 
+    /**
+     * Стартовый метод активности.
+     * Инициализирует интерфейс, настраивает навигацию и
+     * открывает главный экран при первом запуске.
+     */
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        BottomNavigationView bottomNav = findViewById(R.id.bottom_navigation);
+        // Получаем ссылку на нижнее меню навигации
+        bottomNavigationView = findViewById(R.id.bottom_navigation);
 
-        // Инициализируем Map с ID пунктов меню и соответствующими фрагментами
-        fragmentMap = new HashMap<>();
-        fragmentMap.put(R.id.nav_catalog, new CatalogFragment());
-        fragmentMap.put(R.id.nav_collection, new CollectionFragment());
-        fragmentMap.put(R.id.nav_journal, new JournalFragment());
+        // Обрабатываем выбор пунктов меню
+        bottomNavigationView.setOnItemSelectedListener(item -> {
+            Fragment selectedFragment = null;
 
-        bottomNav.setOnItemSelectedListener(item -> {
-            Fragment fragment = fragmentMap.get(item.getItemId());
-            if (fragment != null) {
-                getSupportFragmentManager()
-                        .beginTransaction()
-                        .replace(R.id.fragment_container, fragment)
+            // Определяем, какой фрагмент нужно открыть
+            int itemId = item.getItemId();
+            if (itemId == R.id.nav_catalog) {
+                selectedFragment = new CatalogFragment();
+            } else if (itemId == R.id.nav_collection) {
+                selectedFragment = new CollectionFragment();
+            } else if (itemId == R.id.nav_journal) {
+                selectedFragment = new JournalFragment();
+            }
+
+            // Если фрагмент найден — заменяем текущий
+            if (selectedFragment != null) {
+                getSupportFragmentManager().beginTransaction()
+                        .replace(R.id.fragment_container, selectedFragment)
                         .commit();
                 return true;
             }
+
             return false;
         });
 
-        // По умолчанию показываем каталог
+        // При первом запуске показываем каталог игр
         if (savedInstanceState == null) {
-            bottomNav.setSelectedItemId(R.id.nav_catalog);
+            getSupportFragmentManager().beginTransaction()
+                    .replace(R.id.fragment_container, new CatalogFragment())
+                    .commit();
         }
     }
 }

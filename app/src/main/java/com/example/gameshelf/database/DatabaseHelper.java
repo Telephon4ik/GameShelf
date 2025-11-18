@@ -6,23 +6,43 @@ import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 
+import com.example.gameshelf.R;
 import com.example.gameshelf.models.Game;
 import com.example.gameshelf.models.Session;
 
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Класс для работы с локальной SQLite-базой.
+ * Создаёт таблицы, выполняет CRUD-операции для игр, коллекции,
+ * заметок и игровых сессий. Используется как единая точка
+ * доступа к данным приложения.
+ */
 public class DatabaseHelper extends SQLiteOpenHelper {
 
     private static final String DATABASE_NAME = "gameshelf.db";
-    private static final int DATABASE_VERSION = 9;
+    private static final int DATABASE_VERSION = 10;
 
+    /** Контекст, нужен для доступа к ресурсам и загрузки изображений. */
+    private final Context context;
+
+    /**
+     * Основной конструктор.
+     * @param context контекст приложения
+     */
     public DatabaseHelper(Context context) {
         super(context, DATABASE_NAME, null, DATABASE_VERSION);
+        this.context = context;
     }
 
+    /**
+     * Создаёт базу данных впервые.
+     * Здесь создаются таблицы и вставляются тестовые игры.
+     */
     @Override
     public void onCreate(SQLiteDatabase db) {
+        // Таблица с играми
         db.execSQL("CREATE TABLE games (" +
                 "id INTEGER PRIMARY KEY AUTOINCREMENT," +
                 "title TEXT," +
@@ -35,6 +55,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 "image_name TEXT" +
                 ")");
 
+        // Коллекция пользователя
         db.execSQL("CREATE TABLE collection (" +
                 "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
                 "game_id INTEGER, " +
@@ -42,6 +63,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 "FOREIGN KEY(game_id) REFERENCES games(id)" +
                 ")");
 
+        // Заметки к играм
         db.execSQL("CREATE TABLE notes (" +
                 "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
                 "game_id INTEGER, " +
@@ -50,6 +72,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 "FOREIGN KEY(game_id) REFERENCES games(id)" +
                 ")");
 
+        // Сыгранные сессии
         db.execSQL("CREATE TABLE sessions (" +
                 "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
                 "game_id INTEGER, " +
@@ -61,8 +84,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 "FOREIGN KEY(game_id) REFERENCES games(id)" +
                 ")");
 
-
-        // тестовые игры
+        // Тестовые данные для каталога игр
         db.execSQL("INSERT INTO games (title, genre, players_min, players_max, duration, description, rules, image_name) VALUES " +
                 "('Имаджинариум', 'Ассоциации', 4, 7, 40, " +
                 "'Игроки придумывают ассоциации к сюрреалистичным картинкам и угадывают друг друга.', " +
@@ -106,6 +128,10 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 "'catan')");
     }
 
+    /**
+     * Вызывается при обновлении версии БД.
+     * Все таблицы пересоздаются с нуля.
+     */
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
         db.execSQL("DROP TABLE IF EXISTS notes");
@@ -115,91 +141,129 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         onCreate(db);
     }
 
-    // ---------- Методы для коллекции ----------
+    // --------------------- Методы коллекции ---------------------
+
+    /**
+     * Проверяет, есть ли игра в коллекции пользователя.
+     */
     public boolean isInCollection(int gameId) {
         SQLiteDatabase db = this.getReadableDatabase();
-        Cursor cursor = db.rawQuery("SELECT id FROM collection WHERE game_id = ?", new String[]{String.valueOf(gameId)});
+        Cursor cursor = db.rawQuery(
+                "SELECT id FROM collection WHERE game_id = ?",
+                new String[]{String.valueOf(gameId)}
+        );
         boolean exists = cursor.moveToFirst();
         cursor.close();
         return exists;
     }
 
+    /**
+     * Добавляет игру в коллекцию.
+     * @return true, если успешно
+     */
     public boolean addToCollection(Game game) {
         if (isInCollection(game.getId())) return false;
+
         SQLiteDatabase db = this.getWritableDatabase();
         ContentValues values = new ContentValues();
         values.put("game_id", game.getId());
-        long result = db.insert("collection", null, values);
-        return result != -1;
+        values.put("date_added", System.currentTimeMillis());
+
+        return db.insert("collection", null, values) != -1;
     }
+
+    /**
+     * Возвращает все игры, добавленные пользователем.
+     */
     public List<Game> getCollectionGames() {
         List<Game> list = new ArrayList<>();
         SQLiteDatabase db = this.getReadableDatabase();
-        Cursor cursor = db.rawQuery(
-                "SELECT g.id, g.title, g.genre, g.players_min, g.players_max, g.duration, g.description, g.rules, g.image_name " +
-                        "FROM games g " +
-                        "INNER JOIN collection c ON g.id = c.game_id " +
-                        "ORDER BY c.date_added DESC", null
-        );
-        if (cursor != null && cursor.moveToFirst()) {
-            do {
-                list.add(new Game(
-                        cursor.getInt(0),
-                        cursor.getString(1),
-                        cursor.getString(2),
-                        cursor.getInt(3),
-                        cursor.getInt(4),
-                        cursor.getInt(5),
-                        cursor.getString(6),
-                        cursor.getString(7),
-                        cursor.getString(8)
-                ));
-            } while (cursor.moveToNext());
-            cursor.close();
+
+        Cursor cursor = null;
+        try {
+            cursor = db.rawQuery(
+                    "SELECT g.id, g.title, g.genre, g.players_min, g.players_max, g.duration, " +
+                            "g.description, g.rules, g.image_name " +
+                            "FROM games g " +
+                            "JOIN collection c ON g.id = c.game_id " +
+                            "ORDER BY c.date_added DESC",
+                    null
+            );
+
+            if (cursor.moveToFirst()) {
+                do list.add(mapCursorToGame(cursor));
+                while (cursor.moveToNext());
+            }
+        } finally {
+            if (cursor != null) cursor.close();
         }
         return list;
     }
 
+    /**
+     * Удаляет игру из коллекции.
+     */
     public boolean removeFromCollection(int gameId) {
         SQLiteDatabase db = this.getWritableDatabase();
-        int rows = db.delete("collection", "game_id=?", new String[]{String.valueOf(gameId)});
-        return rows > 0;
+        return db.delete("collection", "game_id=?", new String[]{String.valueOf(gameId)}) > 0;
     }
-    // ---------- Методы для заметок ----------
+
+    // --------------------- Методы заметок ---------------------
+
+    /**
+     * Создаёт новую заметку к игре.
+     */
     public boolean addNote(int gameId, String text) {
         SQLiteDatabase db = this.getWritableDatabase();
         ContentValues values = new ContentValues();
         values.put("game_id", gameId);
-        values.put("text", text); // <-- вот здесь было note_text, исправлено
-        long result = db.insert("notes", null, values);
-        return result != -1;
+        values.put("text", text);
+        return db.insert("notes", null, values) != -1;
     }
 
+    /**
+     * Возвращает все заметки.
+     */
     public Cursor getAllNotes() {
-        SQLiteDatabase db = this.getReadableDatabase();
-        return db.rawQuery("SELECT id, text, date FROM notes ORDER BY id DESC", null);
+        return this.getReadableDatabase().rawQuery(
+                "SELECT id, text, date FROM notes ORDER BY id DESC",
+                null
+        );
     }
 
+    /**
+     * Возвращает заметки конкретной игры.
+     */
     public Cursor getNotesByGame(int gameId) {
-        SQLiteDatabase db = this.getReadableDatabase();
-        return db.rawQuery(
+        return this.getReadableDatabase().rawQuery(
                 "SELECT id, text, date FROM notes WHERE game_id = ? ORDER BY id DESC",
                 new String[]{String.valueOf(gameId)}
         );
     }
+
+    /**
+     * Обновляет текст заметки.
+     */
     public boolean updateNote(int noteId, String newText) {
         SQLiteDatabase db = this.getWritableDatabase();
         ContentValues values = new ContentValues();
         values.put("text", newText);
-        int rows = db.update("notes", values, "id=?", new String[]{String.valueOf(noteId)});
-        return rows > 0;
+        return db.update("notes", values, "id=?", new String[]{String.valueOf(noteId)}) > 0;
     }
 
+    /**
+     * Удаляет заметку.
+     */
     public boolean deleteNote(int noteId) {
         SQLiteDatabase db = this.getWritableDatabase();
-        int rows = db.delete("notes", "id=?", new String[]{String.valueOf(noteId)});
-        return rows > 0;
+        return db.delete("notes", "id=?", new String[]{String.valueOf(noteId)}) > 0;
     }
+
+    // --------------------- Методы сессий ---------------------
+
+    /**
+     * Добавляет новую сыгранную сессию.
+     */
     public boolean addSession(int gameId, String date, String players, String winner, String comment, int duration) {
         SQLiteDatabase db = this.getWritableDatabase();
         ContentValues values = new ContentValues();
@@ -209,10 +273,12 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         values.put("winner", winner);
         values.put("comment", comment);
         values.put("duration", duration);
-        long result = db.insert("sessions", null, values);
-        return result != -1;
+        return db.insert("sessions", null, values) != -1;
     }
-    // обновление сессии
+
+    /**
+     * Обновляет данные сессии.
+     */
     public boolean updateSession(int sessionId, String players, String winner, String comment, int duration) {
         SQLiteDatabase db = this.getWritableDatabase();
         ContentValues values = new ContentValues();
@@ -220,17 +286,23 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         values.put("winner", winner);
         values.put("comment", comment);
         values.put("duration", duration);
-        int rows = db.update("sessions", values, "id=?", new String[]{String.valueOf(sessionId)});
-        return rows > 0;
+        return db.update("sessions", values, "id=?", new String[]{String.valueOf(sessionId)}) > 0;
     }
 
+    /**
+     * Удаляет запись сессии.
+     */
     public boolean deleteSession(int sessionId) {
         SQLiteDatabase db = this.getWritableDatabase();
-        int rows = db.delete("sessions", "id=?", new String[]{String.valueOf(sessionId)});
-        return rows > 0;
+        return db.delete("sessions", "id=?", new String[]{String.valueOf(sessionId)}) > 0;
     }
+
+    /**
+     * Возвращает одну сессию по её ID.
+     */
     public Session getSessionById(int id) {
         SQLiteDatabase db = this.getReadableDatabase();
+
         Cursor cursor = db.rawQuery(
                 "SELECT s.id, g.title AS gameTitle, s.date, s.players, s.winner, s.comment, s.duration " +
                         "FROM sessions s " +
@@ -240,23 +312,16 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         );
 
         Session session = null;
-        if (cursor.moveToFirst()) {
-            int idIndex = cursor.getColumnIndex("id");
-            int titleIndex = cursor.getColumnIndex("gameTitle");
-            int dateIndex = cursor.getColumnIndex("date");
-            int playersIndex = cursor.getColumnIndex("players");
-            int winnerIndex = cursor.getColumnIndex("winner");
-            int commentIndex = cursor.getColumnIndex("comment");
-            int durationIndex = cursor.getColumnIndex("duration");
 
+        if (cursor.moveToFirst()) {
             session = new Session(
-                    cursor.getInt(idIndex),
-                    cursor.getString(titleIndex),
-                    cursor.getString(dateIndex),
-                    cursor.getString(playersIndex),
-                    cursor.getString(winnerIndex),
-                    cursor.getString(commentIndex),
-                    cursor.getInt(durationIndex)
+                    cursor.getInt(cursor.getColumnIndexOrThrow("id")),
+                    cursor.getString(cursor.getColumnIndexOrThrow("gameTitle")),
+                    cursor.getString(cursor.getColumnIndexOrThrow("date")),
+                    cursor.getString(cursor.getColumnIndexOrThrow("players")),
+                    cursor.getString(cursor.getColumnIndexOrThrow("winner")),
+                    cursor.getString(cursor.getColumnIndexOrThrow("comment")),
+                    cursor.getInt(cursor.getColumnIndexOrThrow("duration"))
             );
         }
 
@@ -265,17 +330,12 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return session;
     }
 
-
+    /**
+     * Возвращает все сессии всех игр.
+     */
     public Cursor getAllSessions() {
-        SQLiteDatabase db = this.getReadableDatabase();
-        return db.rawQuery(
-                "SELECT s.id AS id, " +
-                        "g.title AS gameTitle, " +
-                        "s.date AS date, " +
-                        "s.players AS players, " +
-                        "s.winner AS winner, " +
-                        "s.comment AS comment, " +
-                        "s.duration AS duration " +  
+        return this.getReadableDatabase().rawQuery(
+                "SELECT s.id AS id, g.title AS gameTitle, s.date, s.players, s.winner, s.comment, s.duration " +
                         "FROM sessions s " +
                         "JOIN games g ON s.game_id = g.id " +
                         "ORDER BY s.date DESC",
@@ -283,4 +343,61 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         );
     }
 
+    // --------------------- Вспомогательные методы ---------------------
+
+    /**
+     * Преобразует строку курсора в объект Game.
+     * Загружает нужную картинку по имени ресурса.
+     */
+    private Game mapCursorToGame(Cursor cursor) {
+        String imageName = cursor.getString(cursor.getColumnIndexOrThrow("image_name"));
+
+        int resId = context.getResources().getIdentifier(
+                imageName,
+                "drawable",
+                context.getPackageName()
+        );
+
+        if (resId == 0) {
+            resId = R.drawable.ic_game_placeholder;
+        }
+
+        return new Game(
+                cursor.getInt(cursor.getColumnIndexOrThrow("id")),
+                cursor.getString(cursor.getColumnIndexOrThrow("title")),
+                cursor.getString(cursor.getColumnIndexOrThrow("genre")),
+                cursor.getInt(cursor.getColumnIndexOrThrow("players_min")),
+                cursor.getInt(cursor.getColumnIndexOrThrow("players_max")),
+                cursor.getInt(cursor.getColumnIndexOrThrow("duration")),
+                cursor.getString(cursor.getColumnIndexOrThrow("description")),
+                cursor.getString(cursor.getColumnIndexOrThrow("rules")),
+                resId
+        );
+    }
+
+    /**
+     * Конструктор специально для тестов — создаёт in-memory БД.
+     */
+    public DatabaseHelper(Context context, boolean inMemory) {
+        super(context, inMemory ? null : DATABASE_NAME, null, DATABASE_VERSION);
+        this.context = context;
+    }
+
+    /**
+     * Вставляет игру для тестов и возвращает её ID.
+     */
+    public long insertGameForTest(Game game) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        ContentValues values = new ContentValues();
+        values.put("title", game.getTitle());
+        values.put("genre", game.getGenre());
+        values.put("players_min", game.getPlayersMin());
+        values.put("players_max", game.getPlayersMax());
+        values.put("duration", game.getDuration());
+        values.put("description", game.getDescription());
+        values.put("rules", game.getRules());
+        values.put("image_name", "");
+
+        return db.insert("games", null, values);
+    }
 }

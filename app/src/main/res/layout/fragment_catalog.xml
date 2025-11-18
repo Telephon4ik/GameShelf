@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:orientation="vertical"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:padding="8dp">
 
-    <!-- Поиск с иконкой -->
+    <!-- Поле поиска игр -->
     <com.google.android.material.textfield.TextInputLayout
         style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
         android:layout_width="match_parent"
@@ -22,7 +23,7 @@
             android:inputType="text"/>
     </com.google.android.material.textfield.TextInputLayout>
 
-    <!-- Фильтры -->
+    <!-- Фильтры: жанр, игроки, длительность -->
     <LinearLayout
         android:orientation="horizontal"
         android:layout_width="match_parent"
@@ -32,7 +33,7 @@
         android:gravity="center_vertical"
         android:baselineAligned="false">
 
-        <!-- Жанр -->
+        <!-- Фильтр по жанру -->
         <com.google.android.material.textfield.TextInputLayout
             style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
             android:layout_width="0dp"
@@ -44,15 +45,19 @@
             <AutoCompleteTextView
                 android:id="@+id/spinnerGenre"
                 android:layout_width="match_parent"
-                android:layout_height="48dp"
+                android:layout_height="64dp"
+                android:clickable="true"
+                android:ellipsize="end"
+                android:focusable="false"
+                android:gravity="start|center_vertical"
                 android:inputType="none"
-                android:cursorVisible="false"
-                android:focusable="true"
-                android:focusableInTouchMode="false"
-                android:clickable="true"/>
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:scrollHorizontally="false"
+                android:singleLine="true" />
         </com.google.android.material.textfield.TextInputLayout>
 
-        <!-- Игроки -->
+        <!-- Фильтр по количеству игроков -->
         <com.google.android.material.textfield.TextInputLayout
             style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
             android:layout_width="0dp"
@@ -64,15 +69,19 @@
             <AutoCompleteTextView
                 android:id="@+id/spinnerPlayers"
                 android:layout_width="match_parent"
-                android:layout_height="48dp"
+                android:layout_height="64dp"
+                android:clickable="true"
+                android:ellipsize="end"
+                android:focusable="false"
+                android:gravity="start|center_vertical"
                 android:inputType="none"
-                android:cursorVisible="false"
-                android:focusable="true"
-                android:focusableInTouchMode="false"
-                android:clickable="true"/>
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:scrollHorizontally="false"
+                android:singleLine="true" />
         </com.google.android.material.textfield.TextInputLayout>
 
-        <!-- Длительность -->
+        <!-- Фильтр по длительности -->
         <com.google.android.material.textfield.TextInputLayout
             style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
             android:layout_width="0dp"
@@ -84,12 +93,16 @@
             <AutoCompleteTextView
                 android:id="@+id/spinnerDuration"
                 android:layout_width="match_parent"
-                android:layout_height="48dp"
+                android:layout_height="64dp"
+                android:clickable="true"
+                android:ellipsize="end"
+                android:focusable="false"
+                android:gravity="start|center_vertical"
                 android:inputType="none"
-                android:cursorVisible="false"
-                android:focusable="true"
-                android:focusableInTouchMode="false"
-                android:clickable="true"/>
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:scrollHorizontally="false"
+                android:singleLine="true" />
         </com.google.android.material.textfield.TextInputLayout>
 
     </LinearLayout>

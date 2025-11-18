@@ -17,7 +17,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
 
-        <!-- Верхний ряд: название игры + кнопки -->
+        <!-- Верхний ряд: название игры и кнопки редактирования/удаления -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -27,7 +27,7 @@
             <TextView
                 android:id="@+id/text_game"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:ellipsize="end"
                 android:maxLines="1"
@@ -36,6 +36,7 @@
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
+            <!-- Кнопка редактирования -->
             <ImageButton
                 android:id="@+id/btnEditSession"
                 android:layout_width="48dp"
@@ -44,6 +45,7 @@
                 android:contentDescription="Редактировать"
                 android:src="@android:drawable/ic_menu_edit"/>
 
+            <!-- Кнопка удаления -->
             <ImageButton
                 android:id="@+id/btnDeleteSession"
                 android:layout_width="48dp"
@@ -53,44 +55,49 @@
                 android:src="@android:drawable/ic_menu_delete"/>
         </LinearLayout>
 
-        <!-- Второй ряд: остальная информация -->
+        <!-- Второй ряд: остальная информация о сессии -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:layout_marginTop="8dp">
 
+            <!-- Дата сессии -->
             <TextView
                 android:id="@+id/text_date"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textSize="14sp"
-                android:textColor="?attr/colorOnSurface" />
+                android:textColor="?attr/colorOnSurface"
+                android:textSize="14sp" />
 
+            <!-- Игроки -->
             <TextView
                 android:id="@+id/text_players"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:textSize="14sp"
                 android:textColor="?attr/colorOnSurface" />
 
+            <!-- Победитель -->
             <TextView
                 android:id="@+id/text_winner"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:textSize="14sp"
                 android:textColor="?attr/colorOnSurface" />
 
+            <!-- Комментарий -->
             <TextView
                 android:id="@+id/text_comment"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:textSize="14sp"
                 android:textColor="?attr/colorOnSurface" />
 
+            <!-- Длительность сессии -->
             <TextView
                 android:id="@+id/text_duration"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:textSize="14sp"
                 android:textColor="?attr/colorOnSurface" />

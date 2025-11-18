@@ -17,6 +17,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
 
+        <!-- Изображение игры -->
         <ImageView
             android:id="@+id/gameImage"
             android:layout_width="72dp"
@@ -27,6 +28,7 @@
             android:background="@drawable/rounded_image_bg"
             android:contentDescription="Изображение игры" />
 
+        <!-- Информация о игре -->
         <LinearLayout
             android:orientation="vertical"
             android:layout_width="match_parent"
@@ -34,37 +36,41 @@
             android:layout_marginStart="12dp"
             android:gravity="center_vertical">
 
+            <!-- Название игры -->
             <TextView
                 android:id="@+id/gameTitle"
                 android:textStyle="bold"
                 android:textSize="16sp"
                 android:textColor="?attr/colorOnSurface"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:maxLines="1"
                 android:ellipsize="end" />
 
+            <!-- Жанр игры -->
             <TextView
                 android:id="@+id/gameGenre"
                 android:textSize="14sp"
                 android:textColor="@color/colorSecondary"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:maxLines="1"
                 android:ellipsize="end" />
 
+            <!-- Количество игроков -->
             <TextView
                 android:id="@+id/gamePlayers"
                 android:textSize="13sp"
                 android:textColor="?attr/colorOnSurfaceVariant"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content" />
 
+            <!-- Длительность игры -->
             <TextView
                 android:id="@+id/gameDuration"
                 android:textSize="13sp"
                 android:textColor="?attr/colorOnSurfaceVariant"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content" />
         </LinearLayout>
 

@@ -14,11 +14,16 @@ import com.example.gameshelf.models.Game;
 
 import java.util.List;
 
+/**
+ * Адаптер для отображения списка игр в RecyclerView.
+ * Поддерживает клики на элементы и обновление списка при фильтрах или поиске.
+ */
 public class GamesAdapter extends RecyclerView.Adapter<GamesAdapter.GameViewHolder> {
 
-    private List<Game> games;
-    private OnItemClickListener listener;
+    private List<Game> games;                // текущий список игр
+    private OnItemClickListener listener;    // слушатель клика
 
+    /** Интерфейс для обработки клика по игре */
     public interface OnItemClickListener {
         void onItemClick(Game game);
     }
@@ -31,6 +36,7 @@ public class GamesAdapter extends RecyclerView.Adapter<GamesAdapter.GameViewHold
     @NonNull
     @Override
     public GameViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        // Создаём карточку игры из layout
         View view = LayoutInflater.from(parent.getContext())
                 .inflate(R.layout.item_game, parent, false);
         return new GameViewHolder(view);
@@ -39,25 +45,30 @@ public class GamesAdapter extends RecyclerView.Adapter<GamesAdapter.GameViewHold
     @Override
     public void onBindViewHolder(@NonNull GameViewHolder holder, int position) {
         Game game = games.get(position);
+
+        // Заполняем поля карточки данными игры
         holder.title.setText(game.getTitle());
         holder.genre.setText(game.getGenre());
         holder.players.setText(game.getPlayersMin() + "-" + game.getPlayersMax() + " игрока(ов)");
         holder.duration.setText(game.getDuration() + " мин.");
+        holder.image.setImageResource(game.getImageResId());
 
-        // используем новый метод из Game
-        holder.image.setImageResource(game.getImageResId(holder.itemView.getContext()));
-
+        // Клик по карточке
         holder.itemView.setOnClickListener(v -> listener.onItemClick(game));
     }
 
     @Override
-    public int getItemCount() { return games.size(); }
+    public int getItemCount() {
+        return games.size();
+    }
 
+    /** Обновление списка игр (например после фильтров или поиска) */
     public void updateList(List<Game> newList) {
         games = newList;
         notifyDataSetChanged();
     }
 
+    /** ViewHolder для отображения данных одной игры */
     static class GameViewHolder extends RecyclerView.ViewHolder {
         TextView title, genre, players, duration;
         ImageView image;

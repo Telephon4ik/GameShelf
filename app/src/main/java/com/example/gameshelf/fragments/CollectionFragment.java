@@ -16,31 +16,40 @@ import com.example.gameshelf.adapters.CollectionAdapter;
 import com.example.gameshelf.database.DatabaseHelper;
 import com.example.gameshelf.models.Game;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public class CollectionFragment extends Fragment {
 
-    private RecyclerView recyclerView;
-    private CollectionAdapter adapter;
-    private DatabaseHelper dbHelper;
+    private RecyclerView recyclerView; // список игр в коллекции
+    private CollectionAdapter adapter; // адаптер для RecyclerView
+    public DatabaseHelper dbHelper; // доступ к БД
 
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
                              @Nullable Bundle savedInstanceState) {
+        // Загружаем макет фрагмента
         View view = inflater.inflate(R.layout.fragment_collection, container, false);
         recyclerView = view.findViewById(R.id.recycler_collection);
         recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
 
-        dbHelper = new DatabaseHelper(getContext());
-        loadCollection();
+        // Создаём dbHelper, если он не передан (например, для тестов)
+        if (dbHelper == null) {
+            dbHelper = new DatabaseHelper(getContext());
+        }
+
+        loadCollection(); // подгружаем список игр из коллекции
 
         return view;
     }
 
+    /**
+     * Загружает список игр из таблицы collection.
+     * Если коллекция пустая — показывает уведомление.
+     * Настраивает адаптер с обработкой клика по игре и удаления.
+     */
     private void loadCollection() {
-        List<Game> collectionList = dbHelper.getCollectionGames(); // метод вернет список Game
+        List<Game> collectionList = dbHelper.getCollectionGames();
 
         if (collectionList.isEmpty()) {
             Toast.makeText(getContext(), "Коллекция пуста", Toast.LENGTH_SHORT).show();
@@ -49,6 +58,7 @@ public class CollectionFragment extends Fragment {
         adapter = new CollectionAdapter(collectionList, new CollectionAdapter.OnGameClickListener() {
             @Override
             public void onGameClick(Game game) {
+                // Открываем экран деталей игры
                 if (getActivity() != null) {
                     GameDetailFragment detailFragment = GameDetailFragment.newInstance(game, "collection");
                     getActivity().getSupportFragmentManager()
@@ -61,6 +71,7 @@ public class CollectionFragment extends Fragment {
 
             @Override
             public void onDeleteClick(Game game, int position) {
+                // Удаляем игру из коллекции и обновляем список
                 boolean removed = dbHelper.removeFromCollection(game.getId());
                 if (removed) {
                     adapter.removeItem(position);
@@ -72,5 +83,12 @@ public class CollectionFragment extends Fragment {
         });
 
         recyclerView.setAdapter(adapter);
+    }
+
+    /**
+     * Позволяет передавать dbHelper из тестов вместо создания нового.
+     */
+    public void setDbHelperForTest(DatabaseHelper helper) {
+        this.dbHelper = helper;
     }
 }

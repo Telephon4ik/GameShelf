@@ -1,21 +1,27 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Основная тема -->
+    <!-- Основная тема приложения -->
     <style name="Base.Theme.GameShelf" parent="Theme.Material3.DayNight.NoActionBar">
 
-        <!-- Цвета -->
+        <!-- Основные цвета -->
+        <!-- Основной цвет -->
         <item name="colorPrimary">@color/colorPrimary</item>
+        <!-- Второстепенный цвет -->
         <item name="colorSecondary">@color/colorSecondary</item>
+        <!-- Третичный / акцентный цвет -->
         <item name="colorTertiary">@color/colorAccent</item>
 
+        <!-- Цвет фона -->
         <item name="android:colorBackground">@color/colorBackground</item>
+        <!-- Цвет поверхности виджетов -->
         <item name="colorSurface">@color/colorSurface</item>
 
-        <!-- Текст -->
+        <!-- Цвет текста по умолчанию -->
         <item name="android:textColor">@color/colorOnBackground</item>
+        <!-- Шрифт -->
         <item name="fontFamily">sans-serif</item>
 
-        <!-- Виджеты -->
+        <!-- Стиль для карточек -->
         <item name="materialCardViewStyle">@style/CustomMaterialCardView</item>
 
         <!-- Стиль для кнопок -->
@@ -26,7 +32,7 @@
 
     </style>
 
-    <!-- Тема приложения, наследующая от базовой темы -->
+    <!-- Тема приложения, наследующая базовую тему -->
     <style name="Theme.GameShelf" parent="Base.Theme.GameShelf" />
 
 </resources>

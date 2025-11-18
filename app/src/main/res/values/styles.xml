@@ -1,27 +1,39 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <!-- Карточки -->
+    <!-- Стиль для карточек -->
     <style name="CustomMaterialCardView" parent="Widget.MaterialComponents.CardView">
+        <!-- Радиус скругления карточки -->
         <item name="cardCornerRadius">12dp</item>
+        <!-- Тень карточки -->
         <item name="cardElevation">4dp</item>
+        <!-- Включение совместимого паддинга -->
         <item name="cardUseCompatPadding">true</item>
     </style>
 
-    <!-- Диалог -->
+    <!-- Стиль для полноширинного диалога -->
     <style name="FullWidthDialogTheme" parent="Theme.Material3.DayNight.Dialog">
+        <!-- Минимальная ширина окна по горизонтали -->
         <item name="android:windowMinWidthMajor">100%</item>
+        <!-- Минимальная ширина окна по вертикали -->
         <item name="android:windowMinWidthMinor">100%</item>
+        <!-- Фон окна -->
         <item name="android:windowBackground">@drawable/dialog_background</item>
     </style>
-    <!-- BottomNavigation -->
+
+    <!-- Стиль для BottomNavigation -->
     <style name="GameShelf.BottomNavigation" parent="Widget.Material3.BottomNavigationView">
-        <item name="backgroundTint">@color/colorSurface</item> <!-- фон панели -->
+        <!-- Фоновый цвет панели -->
+        <item name="backgroundTint">@color/colorSurface</item>
+        <!-- Цвет иконок -->
         <item name="itemIconTint">@color/bottom_nav_item_color</item>
+        <!-- Цвет текста -->
         <item name="itemTextColor">@color/bottom_nav_item_color</item>
+        <!-- Тень панели -->
         <item name="elevation">8dp</item>
     </style>
 
+    <!-- Стиль для отключения индикатора активности -->
     <style name="NoActiveIndicator" parent="">
         <item name="android:color">@android:color/transparent</item>
         <item name="android:alpha">0</item>
@@ -29,9 +41,13 @@
 
     <!-- Стиль для кнопок -->
     <style name="ButtonStyle" parent="Widget.MaterialComponents.Button">
-        <item name="android:textColor">@color/button_text_color</item>
+        <!-- Цвет текста кнопки -->
+        <item name="android:textColor">@color/colorOnSecondary</item>
+        <!-- Цвет фона кнопки -->
         <item name="android:backgroundTint">@color/button_background_color</item>
     </style>
 
-</resources>
+    <!-- Тестовая тема приложения -->
+    <style name="TestTheme" parent="Theme.MaterialComponents.DayNight.NoActionBar"/>
 
+</resources>

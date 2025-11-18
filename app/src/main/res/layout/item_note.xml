@@ -19,7 +19,7 @@
         <!-- Текст заметки -->
         <TextView
             android:id="@+id/noteText"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:ellipsize="none"
@@ -28,13 +28,14 @@
             android:textColor="?attr/colorOnSurface"
             android:textSize="16sp" />
 
-        <!-- Кнопки редактирования и удаления в столбик -->
+        <!-- Кнопки редактирования и удаления -->
         <LinearLayout
             android:orientation="vertical"
             android:layout_width="48dp"
             android:layout_height="wrap_content"
             android:gravity="center_vertical">
 
+            <!-- Редактировать заметку -->
             <ImageButton
                 android:id="@+id/btnEdit"
                 android:layout_width="match_parent"
@@ -43,6 +44,7 @@
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="Редактировать заметку" />
 
+            <!-- Удалить заметку -->
             <ImageButton
                 android:id="@+id/btnDelete"
                 android:layout_width="match_parent"

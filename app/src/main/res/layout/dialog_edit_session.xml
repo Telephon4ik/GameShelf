@@ -10,9 +10,10 @@
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
+        <!-- Заголовок диалога -->
         <TextView
             android:id="@+id/textDialogTitle"
-            android:layout_width="380dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"
             android:paddingBottom="12dp"
@@ -22,58 +23,64 @@
             android:textSize="18sp"
             android:textStyle="bold" />
 
+        <!-- Поле ввода игроков -->
         <EditText
             android:id="@+id/editPlayers"
             android:layout_width="match_parent"
             android:layout_height="48dp"
+            android:layout_marginBottom="8dp"
+            android:background="@drawable/edit_text_background"
             android:hint="Игроки"
             android:inputType="textPersonName"
-            android:background="@drawable/edit_text_background"
-            android:textColor="?attr/colorOnSurface"
             android:padding="10dp"
-            android:layout_marginBottom="8dp" />
+            android:textColor="?attr/colorOnSurface" />
 
+        <!-- Поле ввода победителя -->
         <EditText
             android:id="@+id/editWinner"
             android:layout_width="match_parent"
             android:layout_height="48dp"
+            android:layout_marginBottom="8dp"
+            android:background="@drawable/edit_text_background"
             android:hint="Победитель"
             android:inputType="textPersonName"
-            android:background="@drawable/edit_text_background"
-            android:textColor="?attr/colorOnSurface"
             android:padding="10dp"
-            android:layout_marginBottom="8dp" />
+            android:textColor="?attr/colorOnSurface" />
 
+        <!-- Поле ввода длительности партии -->
         <EditText
             android:id="@+id/editDuration"
             android:layout_width="match_parent"
             android:layout_height="48dp"
+            android:layout_marginBottom="8dp"
+            android:background="@drawable/edit_text_background"
             android:hint="Длительность (минуты)"
             android:inputType="number"
-            android:background="@drawable/edit_text_background"
-            android:textColor="?attr/colorOnSurface"
             android:padding="10dp"
-            android:layout_marginBottom="8dp" />
+            android:textColor="?attr/colorOnSurface" />
 
+        <!-- Поле ввода комментария -->
         <EditText
             android:id="@+id/editComment"
             android:layout_width="match_parent"
             android:layout_height="48dp"
+            android:layout_marginBottom="16dp"
+            android:background="@drawable/edit_text_background"
+            android:gravity="top"
             android:hint="Комментарий"
             android:inputType="textMultiLine"
-            android:background="@drawable/edit_text_background"
-            android:textColor="?attr/colorOnSurface"
-            android:padding="10dp"
             android:lines="3"
-            android:gravity="top"
-            android:layout_marginBottom="16dp" />
+            android:padding="10dp"
+            android:textColor="?attr/colorOnSurface" />
 
+        <!-- Кнопки действия: Отмена и Сохранить -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="end">
+            android:gravity="end"
+            android:orientation="horizontal">
 
+            <!-- Кнопка отмены -->
             <Button
                 android:id="@+id/btnCancelSession"
                 android:layout_width="wrap_content"
@@ -81,6 +88,7 @@
                 android:layout_marginEnd="8dp"
                 android:text="Отмена" />
 
+            <!-- Кнопка сохранения изменений -->
             <Button
                 android:id="@+id/btnSaveSession"
                 android:layout_width="wrap_content"

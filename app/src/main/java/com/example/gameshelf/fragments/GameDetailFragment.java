@@ -19,13 +19,16 @@ import com.example.gameshelf.models.Game;
 
 public class GameDetailFragment extends Fragment {
 
-    private static final String ARG_GAME = "game_arg";
-    private static final String ARG_SOURCE = "source_arg"; // "catalog" или "collection"
+    private static final String ARG_GAME = "game_arg"; // аргумент для объекта Game
+    private static final String ARG_SOURCE = "source_arg"; // источник: "catalog" или "collection"
 
-    private Game game;
-    private String source;
-    private DatabaseHelper dbHelper;
+    public Game game; // текущая игра
+    public String source; // откуда открыт фрагмент
+    public DatabaseHelper dbHelper; // доступ к БД (public для тестов)
 
+    /**
+     * Создаёт новый фрагмент с переданной игрой и источником.
+     */
     public static GameDetailFragment newInstance(Game game, String source) {
         GameDetailFragment fragment = new GameDetailFragment();
         Bundle args = new Bundle();
@@ -38,11 +41,16 @@ public class GameDetailFragment extends Fragment {
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        // Получаем аргументы, если они есть
         if (getArguments() != null) {
             game = (Game) getArguments().getSerializable(ARG_GAME);
             source = getArguments().getString(ARG_SOURCE, "catalog");
         }
-        dbHelper = new DatabaseHelper(getContext());
+
+        // Создаём dbHelper, если не подменили для теста
+        if (dbHelper == null) {
+            dbHelper = new DatabaseHelper(getContext());
+        }
     }
 
     @Nullable
@@ -51,6 +59,7 @@ public class GameDetailFragment extends Fragment {
                              @Nullable Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_game_detail, container, false);
 
+        // Находим элементы интерфейса
         TextView title = view.findViewById(R.id.detailTitle);
         TextView genre = view.findViewById(R.id.detailGenre);
         TextView players = view.findViewById(R.id.detailPlayers);
@@ -63,7 +72,7 @@ public class GameDetailFragment extends Fragment {
         Button btnViewNotes = view.findViewById(R.id.btnViewNotes);
         Button btnAddSession = view.findViewById(R.id.btnAddSession);
 
-        // Заполняем поля
+        // Заполняем данные игры
         if (game != null) {
             title.setText(game.getTitle());
             genre.setText(game.getGenre());
@@ -71,20 +80,14 @@ public class GameDetailFragment extends Fragment {
             duration.setText("Длительность: " + game.getDuration() + " мин");
             description.setText(game.getDescription());
             rules.setText(game.getRules());
-
-            if (game.getImageName() != null && !game.getImageName().isEmpty()) {
-                int imageResId = requireContext()
-                        .getResources()
-                        .getIdentifier(game.getImageName(), "drawable", requireContext().getPackageName());
-                image.setImageResource(imageResId != 0 ? imageResId : R.drawable.ic_game_placeholder);
-            }
+            image.setImageResource(game.getImageResId() != 0 ? game.getImageResId() : R.drawable.ic_game_placeholder);
         }
 
-        // Логика видимости кнопок по источнику
+        // Настройка кнопок в зависимости от источника
         if ("collection".equals(source)) {
-            addToCollection.setVisibility(View.GONE);
+            addToCollection.setVisibility(View.GONE); // нельзя добавить из коллекции
 
-            btnViewNotes.setVisibility(View.VISIBLE);
+            btnViewNotes.setVisibility(View.VISIBLE); // показываем заметки
             btnViewNotes.setOnClickListener(v -> {
                 getParentFragmentManager()
                         .beginTransaction()
@@ -93,13 +96,13 @@ public class GameDetailFragment extends Fragment {
                         .commit();
             });
 
-            btnAddSession.setVisibility(View.VISIBLE);
+            btnAddSession.setVisibility(View.VISIBLE); // показываем добавление сессии
             btnAddSession.setOnClickListener(v -> {
                 AddSessionDialogFragment dialog = AddSessionDialogFragment.newInstance(game);
                 dialog.show(getParentFragmentManager(), "AddSessionDialog");
             });
 
-        } else { // source == "catalog"
+        } else { // если из каталога
             addToCollection.setVisibility(View.VISIBLE);
             addToCollection.setOnClickListener(v -> {
                 boolean inserted = dbHelper.addToCollection(game);
@@ -109,10 +112,17 @@ public class GameDetailFragment extends Fragment {
                 ).show();
             });
 
-            btnViewNotes.setVisibility(View.GONE);
-            btnAddSession.setVisibility(View.GONE);
+            btnViewNotes.setVisibility(View.GONE); // скрываем заметки
+            btnAddSession.setVisibility(View.GONE); // скрываем сессии
         }
 
         return view;
+    }
+
+    /**
+     * Позволяет подменять dbHelper для тестов.
+     */
+    public void setDbHelperForTest(DatabaseHelper helper) {
+        this.dbHelper = helper;
     }
 }

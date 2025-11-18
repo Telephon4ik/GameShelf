@@ -20,6 +20,10 @@ import com.example.gameshelf.models.Session;
 
 import java.util.List;
 
+/**
+ * Адаптер для отображения сессий игр в журнале.
+ * Поддерживает редактирование и удаление сессий.
+ */
 public class JournalAdapter extends RecyclerView.Adapter<JournalAdapter.SessionViewHolder> {
 
     private final Context context;
@@ -43,6 +47,7 @@ public class JournalAdapter extends RecyclerView.Adapter<JournalAdapter.SessionV
     public void onBindViewHolder(@NonNull SessionViewHolder holder, int position) {
         Session session = sessions.get(position);
 
+        // Заполняем данные сессии
         holder.textGame.setText(session.getGameTitle());
         holder.textDate.setText("Дата: " + session.getDate());
         holder.textPlayers.setText("Игроки: " + session.getPlayers());
@@ -50,6 +55,7 @@ public class JournalAdapter extends RecyclerView.Adapter<JournalAdapter.SessionV
         holder.textComment.setText("Комментарий: " + session.getComment());
         holder.textDuration.setText("Длительность: " + session.getDuration() + " мин");
 
+        // Обработчики кнопок редактирования и удаления
         holder.btnEdit.setOnClickListener(v -> showEditDialog(session, position));
         holder.btnDelete.setOnClickListener(v -> {
             boolean deleted = dbHelper.deleteSession(session.getId());
@@ -63,7 +69,14 @@ public class JournalAdapter extends RecyclerView.Adapter<JournalAdapter.SessionV
         });
     }
 
+    @Override
+    public int getItemCount() {
+        return sessions.size();
+    }
 
+    /**
+     * Показывает диалог редактирования сессии.
+     */
     private void showEditDialog(Session session, int position) {
         Dialog dialog = new Dialog(context);
         dialog.setContentView(R.layout.dialog_edit_session);
@@ -104,15 +117,10 @@ public class JournalAdapter extends RecyclerView.Adapter<JournalAdapter.SessionV
         });
 
         btnCancel.setOnClickListener(v -> dialog.dismiss());
-
         dialog.show();
     }
 
-    @Override
-    public int getItemCount() {
-        return sessions.size();
-    }
-
+    /** ViewHolder для сессии */
     public static class SessionViewHolder extends RecyclerView.ViewHolder {
         TextView textGame, textDate, textPlayers, textWinner, textComment, textDuration;
         ImageButton btnEdit, btnDelete;

@@ -1,17 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Основная палитра -->
-    <color name="colorPrimary">#1A237E</color> <!-- Deep Navy -->
-    <color name="colorSecondary">#2E7D32</color> <!-- Forest Green -->
-    <color name="colorAccent">#E65100</color> <!-- Terracotta -->
-    <color name="colorBackground">#f2ddc6</color> <!-- Warm Beige -->
-    <color name="colorSurface">#FFFFFF</color>
-    <color name="colorOnPrimary">#FFFFFF</color>
-    <color name="colorOnSecondary">#FFFFFF</color>
-    <color name="colorOnBackground">#1B1B1B</color>
-    <color name="colorOnSurface">#1B1B1B</color>
-    <color name="colorСoral">#FF7F50</color>
-    <color name="button_text_color">#ffd1dc</color>
-    <color name="button_background_color">#6200EE</color> <!-- Фиолетовый цвет фона -->
-</resources>
+    <!-- Основной цвет приложения -->
+    <color name="colorPrimary">#1A237E</color>
 
+    <!-- Второстепенный цвет -->
+    <color name="colorSecondary">#2E7D32</color>
+
+    <!-- Акцентный цвет -->
+    <color name="colorAccent">#E65100</color>
+
+    <!-- Фоновый цвет -->
+    <color name="colorBackground">#f2ddc6</color>
+
+    <!-- Цвет поверхности (карты, диалоги) -->
+    <color name="colorSurface">#FFFFFF</color>
+
+    <!-- Цвет текста на primary -->
+    <color name="colorOnPrimary">#FFFFFF</color>
+
+    <!-- Цвет текста на secondary -->
+    <color name="colorOnSecondary">#FFFFFF</color>
+
+    <!-- Цвет текста на фоне -->
+    <color name="colorOnBackground">#1B1B1B</color>
+
+    <!-- Цвет текста на поверхности -->
+    <color name="colorOnSurface">#1B1B1B</color>
+
+    <!-- Цвет кораллового оттенка -->
+    <color name="colorСoral">#FF7F50</color>
+
+    <!-- Цвет фона кнопок -->
+    <color name="button_background_color">#6200EE</color>
+</resources>

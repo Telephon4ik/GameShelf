@@ -14,15 +14,20 @@ import com.example.gameshelf.models.Game;
 
 import java.util.List;
 
+/**
+ * Адаптер для отображения игр, добавленных в коллекцию.
+ * Поддерживает клики на карточку и удаление игры из коллекции.
+ */
 public class CollectionAdapter extends RecyclerView.Adapter<CollectionAdapter.ViewHolder> {
 
+    /** Слушатель действий пользователя */
     public interface OnGameClickListener {
-        void onGameClick(Game game);
-        void onDeleteClick(Game game, int position);
+        void onGameClick(Game game);             // клик по игре
+        void onDeleteClick(Game game, int position); // клик по кнопке удаления
     }
 
-    private final List<Game> games;
-    private final OnGameClickListener listener;
+    private final List<Game> games;               // список игр в коллекции
+    private final OnGameClickListener listener;   // слушатель кликов
 
     public CollectionAdapter(List<Game> games, OnGameClickListener listener) {
         this.games = games;
@@ -32,6 +37,7 @@ public class CollectionAdapter extends RecyclerView.Adapter<CollectionAdapter.Vi
     @NonNull
     @Override
     public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        // Создаём элемент списка из layout
         View view = LayoutInflater.from(parent.getContext())
                 .inflate(R.layout.item_collection, parent, false);
         return new ViewHolder(view);
@@ -40,21 +46,15 @@ public class CollectionAdapter extends RecyclerView.Adapter<CollectionAdapter.Vi
     @Override
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         Game game = games.get(position);
+
+        // Заполняем карточку данными
         holder.title.setText(game.getTitle());
         holder.genre.setText(game.getGenre());
         holder.players.setText(game.getPlayersMin() + "-" + game.getPlayersMax() + " игрока(ов)");
         holder.duration.setText(game.getDuration() + " мин.");
+        holder.image.setImageResource(game.getImageResId());
 
-        int imageResId = holder.itemView.getContext().getResources()
-                .getIdentifier(game.getImageName(), "drawable", holder.itemView.getContext().getPackageName());
-
-        if (imageResId != 0) {
-            holder.image.setImageResource(imageResId);
-        } else {
-            holder.image.setImageResource(R.drawable.ic_launcher_foreground);
-        }
-
-
+        // Устанавливаем обработчики кликов
         holder.itemView.setOnClickListener(v -> listener.onGameClick(game));
         holder.btnDelete.setOnClickListener(v -> listener.onDeleteClick(game, position));
     }
@@ -64,11 +64,13 @@ public class CollectionAdapter extends RecyclerView.Adapter<CollectionAdapter.Vi
         return games.size();
     }
 
+    /** Удаление элемента из списка и уведомление адаптера */
     public void removeItem(int position) {
         games.remove(position);
         notifyItemRemoved(position);
     }
 
+    /** ViewHolder для отображения данных игры с кнопкой удаления */
     static class ViewHolder extends RecyclerView.ViewHolder {
         ImageView image;
         TextView title, genre, players, duration;
@@ -81,7 +83,6 @@ public class CollectionAdapter extends RecyclerView.Adapter<CollectionAdapter.Vi
             genre = itemView.findViewById(R.id.gameGenre);
             players = itemView.findViewById(R.id.gamePlayers);
             duration = itemView.findViewById(R.id.gameDuration);
-            // добавляем кнопку удаления прямо в item_collection.xml
             btnDelete = itemView.findViewById(R.id.btnDeleteCollection);
         }
     }

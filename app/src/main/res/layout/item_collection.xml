@@ -17,7 +17,7 @@
         android:layout_height="wrap_content"
         android:padding="8dp">
 
-        <!-- Картинка игры -->
+        <!-- Изображение игры -->
         <ImageView
             android:id="@+id/gameImage"
             android:layout_width="84dp"
@@ -25,42 +25,46 @@
             android:scaleType="centerCrop"
             android:src="@drawable/ic_launcher_foreground" />
 
-        <!-- Текстовая информация -->
+        <!-- Текстовая информация о игре -->
         <LinearLayout
-            android:orientation="vertical"
-            android:layout_width="0dp"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
             android:layout_weight="1"
-            android:layout_marginStart="8dp">
+            android:orientation="vertical">
 
+            <!-- Название игры -->
             <TextView
                 android:id="@+id/gameTitle"
-                android:textStyle="bold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
                 android:textSize="16sp"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content" />
+                android:textStyle="bold" />
 
+            <!-- Жанр игры -->
             <TextView
                 android:id="@+id/gameGenre"
-                android:textSize="14sp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
                 android:textColor="@color/colorSecondary"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content" />
+                android:textSize="14sp" />
 
+            <!-- Количество игроков -->
             <TextView
                 android:id="@+id/gamePlayers"
-                android:textSize="14sp"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content" />
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="14sp" />
 
+            <!-- Длительность игры -->
             <TextView
                 android:id="@+id/gameDuration"
-                android:textSize="14sp"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content" />
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="14sp" />
         </LinearLayout>
 
-        <!-- Кнопка удаления -->
+        <!-- Кнопка удаления игры из коллекции -->
         <ImageButton
             android:id="@+id/btnDeleteCollection"
             android:layout_width="48dp"
